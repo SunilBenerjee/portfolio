@@ -64,6 +64,17 @@ export function ContactForm() {
       onSubmit={handleSubmit}
       className="flex flex-col gap-5 rounded-2xl border border-border bg-background-elevated p-6 sm:p-8"
     >
+      <input type="hidden" name="subject" value="New message from your portfolio" />
+      <input type="hidden" name="from_name" value="Portfolio Contact Form" />
+      {/* Honeypot: hidden from people, bots fill it in and Web3Forms rejects the submission */}
+      <input
+        type="checkbox"
+        name="botcheck"
+        className="hidden"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
       <div className="flex flex-col gap-2">
         <label htmlFor="name" className="text-sm font-medium text-foreground-muted">
           Name

@@ -1,6 +1,7 @@
 import { profile } from "@/data/profile";
 import { Container } from "./ui/Container";
 import { GitHubIcon } from "./ui/GitHubIcon";
+import { LinkedInIcon } from "./ui/LinkedInIcon";
 
 export function Footer() {
   return (
@@ -11,18 +12,37 @@ export function Footer() {
           <p className="text-sm text-foreground-subtle">{profile.role}</p>
         </div>
 
-        <a
-          href={profile.github}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 text-sm text-foreground-muted transition-colors hover:text-foreground"
-        >
-          <GitHubIcon />
-          GitHub
-        </a>
+        <div className="flex items-center gap-5">
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 text-sm text-foreground-muted transition-colors hover:text-foreground"
+          >
+            <LinkedInIcon />
+            LinkedIn
+          </a>
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 text-sm text-foreground-muted transition-colors hover:text-foreground"
+          >
+            <GitHubIcon />
+            GitHub
+          </a>
+          <a
+            href={profile.resume}
+            target="_blank"
+            rel="noreferrer"
+            className="text-sm text-foreground-muted transition-colors hover:text-foreground"
+          >
+            Resume
+          </a>
+        </div>
 
         <p className="text-sm text-foreground-subtle">
-          © 2026 {profile.name}. All rights reserved.
+          © {new Date().getFullYear()} {profile.name}. All rights reserved.
         </p>
       </Container>
     </footer>

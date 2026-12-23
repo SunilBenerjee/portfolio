@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { navLinks } from "@/data/nav";
 import { profile } from "@/data/profile";
 import { Container } from "./ui/Container";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -30,60 +32,72 @@ export function Navbar() {
               : "border-transparent bg-transparent px-4 py-3"
           }`}
         >
-          <a
-            href="#home"
+          <Link
+            href="/#home"
             className="font-mono text-sm font-semibold tracking-tight text-foreground"
           >
             <span className="text-accent">&lt;</span>
             {profile.name.split(" ")[0]}
             <span className="text-accent">/&gt;</span>
-          </a>
+          </Link>
 
           <ul className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
                   className="rounded-lg px-3 py-2 text-sm text-foreground-muted transition-colors duration-200 hover:text-foreground hover:bg-surface-hover"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
 
-          <div className="hidden md:block">
+          <div className="hidden md:flex items-center gap-2">
+            <ThemeToggle />
             <a
-              href="#contact"
+              href={profile.resume}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-lg px-3 py-2 text-sm text-foreground-muted transition-colors duration-200 hover:text-foreground hover:bg-surface-hover"
+            >
+              Resume
+            </a>
+            <Link
+              href="/#contact"
               className="inline-flex items-center rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-all duration-200 hover:bg-accent-hover hover:shadow-md hover:shadow-accent/20"
             >
               Let&apos;s Talk
-            </a>
+            </Link>
           </div>
 
-          <button
-            type="button"
-            className="md:hidden inline-flex items-center justify-center rounded-lg p-2 text-foreground"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
+          <div className="flex items-center gap-1 md:hidden">
+            <ThemeToggle />
+            <button
+              type="button"
+              className="md:hidden inline-flex items-center justify-center rounded-lg p-2 text-foreground"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
             >
-              {open ? (
-                <path d="M5 5l10 10M15 5L5 15" />
-              ) : (
-                <path d="M3 5h14M3 10h14M3 15h14" />
-              )}
-            </svg>
-          </button>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              >
+                {open ? (
+                  <path d="M5 5l10 10M15 5L5 15" />
+                ) : (
+                  <path d="M3 5h14M3 10h14M3 15h14" />
+                )}
+              </svg>
+            </button>
+          </div>
         </nav>
 
         {open ? (
@@ -91,23 +105,34 @@ export function Navbar() {
             <ul className="flex flex-col">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     onClick={() => setOpen(false)}
                     className="block rounded-lg px-4 py-3 text-sm text-foreground-muted transition-colors hover:text-foreground hover:bg-surface-hover"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
               <li>
                 <a
-                  href="#contact"
+                  href={profile.resume}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="block rounded-lg px-4 py-3 text-sm text-foreground-muted transition-colors hover:text-foreground hover:bg-surface-hover"
+                >
+                  Resume
+                </a>
+              </li>
+              <li>
+                <Link
+                  href="/#contact"
                   onClick={() => setOpen(false)}
                   className="mt-1 block rounded-lg bg-accent px-4 py-3 text-center text-sm font-medium text-accent-foreground"
                 >
                   Let&apos;s Talk
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

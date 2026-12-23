@@ -2,6 +2,7 @@ import { experience } from "@/data/experience";
 import { Container } from "./ui/Container";
 import { RevealOnScroll } from "./ui/RevealOnScroll";
 import { SectionHeading } from "./ui/SectionHeading";
+import { Badge } from "./ui/Badge";
 
 export function Experience() {
   return (
@@ -45,7 +46,9 @@ export function Experience() {
                   ) : null}
                 </div>
                 <p className="text-accent font-mono text-sm mb-1">{item.company}</p>
-                <p className="text-foreground-subtle text-sm mb-4">{item.period}</p>
+                <p className="text-foreground-subtle text-sm mb-4">
+                  {item.period} · {item.location}
+                </p>
                 <ul className="grid gap-2 sm:grid-cols-2">
                   {item.points.map((point) => (
                     <li
@@ -57,6 +60,11 @@ export function Experience() {
                     </li>
                   ))}
                 </ul>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {item.stack.map((tech) => (
+                    <Badge key={tech}>{tech}</Badge>
+                  ))}
+                </div>
               </div>
             </RevealOnScroll>
           ))}

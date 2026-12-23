@@ -26,7 +26,7 @@ export const highlights: Highlight[] = [
   {
     title: "Third-Party Integrations",
     description:
-      "Payment gateways, WhatsApp, telephony and external APIs wired cleanly into product workflows.",
+      "Payment gateways, GDS travel APIs, WhatsApp, telephony and external APIs wired cleanly into product workflows.",
     icon: "plug",
   },
   {
@@ -37,7 +37,7 @@ export const highlights: Highlight[] = [
   {
     title: "Education Technology",
     description:
-      "LMS, examination systems, student management and online learning platforms.",
+      "LMS, university ERP, examination systems, student management and live online classrooms.",
     icon: "book",
   },
 ];
@@ -70,8 +70,8 @@ export const problemSolvingSteps = [
 ] as const;
 
 export const stats = [
-  { value: "3+", label: "Years Experience" },
-  { value: "Full Stack", label: "Development" },
-  { value: "Multiple", label: "Production Systems" },
-  { value: "Multiple", label: "API Integrations" },
+  { value: "4+", label: "Years Experience" },
+  { value: "10+", label: "Projects Delivered" },
+  { value: "4", label: "Companies" },
+  { value: "40%", label: "Faster ERP Transcripts" },
 ] as const;

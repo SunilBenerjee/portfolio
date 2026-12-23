@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { profile } from "@/data/profile";
+import { Analytics } from "@vercel/analytics/next";
+import { profile, education } from "@/data/profile";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     "React Developer",
     "Vue.js Developer",
   ],
-  authors: [{ name: "Sunil Benarjee", url: "https://github.com/SunilBenerjee" }],
+  authors: [{ name: "Sunil Benarjee", url: profile.linkedin }],
   creator: "Sunil Benarjee",
   openGraph: {
     type: "website",
@@ -69,23 +70,40 @@ const personJsonLd = {
   email: profile.email,
   address: {
     "@type": "PostalAddress",
-    addressLocality: profile.location,
+    addressLocality: "New Delhi",
+    addressCountry: "IN",
   },
-  sameAs: [profile.github],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Indira Gandhi National Open University (IGNOU)",
+  },
+  hasCredential: education.map((item) => ({
+    "@type": "EducationalOccupationalCredential",
+    name: item.degree,
+  })),
+  sameAs: [profile.github, profile.linkedin],
 };
+
+// Runs before first paint: applies the saved theme, else the system setting.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         {children}
+        <Analytics />
       </body>
     </html>
   );
