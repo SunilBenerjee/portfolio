@@ -2,6 +2,7 @@ import { profile } from "@/data/profile";
 import { Container } from "./ui/Container";
 import { RevealOnScroll } from "./ui/RevealOnScroll";
 import { GitHubIcon } from "./ui/GitHubIcon";
+import { LinkedInIcon } from "./ui/LinkedInIcon";
 import { ContactForm } from "./ContactForm";
 
 export function Contact() {
@@ -17,8 +18,12 @@ export function Contact() {
             Let&apos;s Build Something Great
           </h2>
           <p className="text-foreground-muted text-base sm:text-lg leading-relaxed max-w-md text-balance">
-            Have a project in mind, an opening on your team, or just want to talk
+            Have an opening on your team, a project in mind, or just want to talk
             engineering? I&apos;d love to hear from you.
+          </p>
+          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-mono text-foreground-muted">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            {profile.availability.status} · {profile.availability.workModes}
           </p>
 
           <div className="flex flex-col gap-4 pt-2">
@@ -33,6 +38,17 @@ export function Contact() {
                 </svg>
               </span>
               {profile.email}
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-3 text-sm text-foreground-muted transition-colors hover:text-foreground"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface">
+                <LinkedInIcon />
+              </span>
+              {profile.linkedin.replace("https://www.", "")}
             </a>
             <a
               href={profile.github}

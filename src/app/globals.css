@@ -17,10 +17,34 @@
   --code-bg: #0e1116;
   --code-foreground: #d7dce2;
   --ring: rgba(59, 108, 246, 0.35);
+  color-scheme: light;
+}
+
+/* Dark theme. With JavaScript, the script in layout.tsx sets data-theme on
+   <html> (saved choice, else the system setting). Without it, the system
+   setting applies through the media query. */
+:root[data-theme="dark"] {
+  --background: #0a0b0d;
+  --background-elevated: #101216;
+  --foreground: #eef0f3;
+  --foreground-muted: #9aa1a9;
+  --foreground-subtle: #6b7178;
+  --border: #1f2226;
+  --border-strong: #2c3036;
+  --surface: #101216;
+  --surface-hover: #16191d;
+  --accent: #5b8bff;
+  --accent-hover: #7ba0ff;
+  --accent-foreground: #05060a;
+  --accent-soft: rgba(91, 139, 255, 0.12);
+  --code-bg: #0d0f12;
+  --code-foreground: #c7cdd4;
+  --ring: rgba(91, 139, 255, 0.4);
+  color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --background: #0a0b0d;
     --background-elevated: #101216;
     --foreground: #eef0f3;
@@ -37,8 +61,12 @@
     --code-bg: #0d0f12;
     --code-foreground: #c7cdd4;
     --ring: rgba(91, 139, 255, 0.4);
+    color-scheme: dark;
   }
 }
+
+/* `dark:` utilities follow the active theme, not only the system setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   --color-background: var(--background);
